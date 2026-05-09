@@ -1,0 +1,175 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ระบบจัดการเอกสาร | สรรพากรพื้นที่</title>
+<link rel="stylesheet" href="css/style.css">
+<link href="https://fonts.googleapis.com/css2?family=Sarabun:wght@300;400;500;600;700&family=Noto+Serif+Thai:wght@400;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+</head>
+<body class="login-page">
+
+<div class="login-bg">
+  <div class="login-pattern"></div>
+</div>
+
+<div class="login-container">
+  <div class="login-card" id="loginCard">
+
+    <!-- Logo Section -->
+    <div class="login-header">
+      <div class="logo-wrap">
+        <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/3/3d/Emblem_of_Thailand.svg/200px-Emblem_of_Thailand.svg.png" 
+             alt="Logo" id="loginLogo" class="login-logo">
+      </div>
+      <h1 class="login-title">ระบบจัดการเอกสาร</h1>
+      <p class="login-sub">ฝ่ายกฎหมาย สรรพากรพื้นที่</p>
+    </div>
+
+    <!-- Tab: Login / Register / Forgot -->
+    <div class="auth-tabs">
+      <button class="tab-btn active" onclick="showTab('login')">เข้าสู่ระบบ</button>
+      <button class="tab-btn" onclick="showTab('register')">ลงทะเบียน</button>
+      <button class="tab-btn" onclick="showTab('forgot')">ลืมรหัสผ่าน</button>
+    </div>
+
+    <!-- LOGIN TAB -->
+    <div id="tab-login" class="tab-content active">
+      <div class="form-group">
+        <label><i class="fas fa-user"></i> ชื่อผู้ใช้งาน</label>
+        <input type="text" id="loginUser" placeholder="กรอกชื่อผู้ใช้งาน" autocomplete="username">
+      </div>
+      <div class="form-group">
+        <label><i class="fas fa-lock"></i> รหัสผ่าน</label>
+        <div class="pw-wrap">
+          <input type="password" id="loginPass" placeholder="กรอกรหัสผ่าน" autocomplete="current-password">
+          <button class="pw-toggle" onclick="togglePw('loginPass',this)"><i class="fas fa-eye"></i></button>
+        </div>
+      </div>
+      <div id="loginError" class="alert alert-error" style="display:none"></div>
+      <button class="btn-primary full" onclick="doLogin()"><i class="fas fa-sign-in-alt"></i> เข้าสู่ระบบ</button>
+    </div>
+
+    <!-- REGISTER TAB -->
+    <div id="tab-register" class="tab-content">
+      <p class="info-note"><i class="fas fa-info-circle"></i> การลงทะเบียนต้องรอการอนุมัติจากผู้ดูแลระบบหรือหัวหน้างาน</p>
+      <div class="form-group">
+        <label><i class="fas fa-user"></i> ชื่อ-นามสกุล</label>
+        <input type="text" id="regName" placeholder="ชื่อ-นามสกุล">
+      </div>
+      <div class="form-group">
+        <label><i class="fas fa-id-card"></i> ชื่อผู้ใช้งาน</label>
+        <input type="text" id="regUser" placeholder="ชื่อผู้ใช้งาน (ภาษาอังกฤษ/ตัวเลข)">
+      </div>
+      <div class="form-group">
+        <label><i class="fas fa-lock"></i> รหัสผ่าน</label>
+        <div class="pw-wrap">
+          <input type="password" id="regPass" placeholder="รหัสผ่านอย่างน้อย 6 ตัว">
+          <button class="pw-toggle" onclick="togglePw('regPass',this)"><i class="fas fa-eye"></i></button>
+        </div>
+      </div>
+      <div class="form-group">
+        <label><i class="fas fa-lock"></i> ยืนยันรหัสผ่าน</label>
+        <input type="password" id="regPass2" placeholder="กรอกรหัสผ่านอีกครั้ง">
+      </div>
+      <div class="form-group">
+        <label><i class="fas fa-briefcase"></i> ตำแหน่ง / แผนก</label>
+        <input type="text" id="regDept" placeholder="เช่น นิติกร ฝ่ายกฎหมาย">
+      </div>
+      <div id="regError" class="alert alert-error" style="display:none"></div>
+      <div id="regSuccess" class="alert alert-success" style="display:none"></div>
+      <button class="btn-primary full" onclick="doRegister()"><i class="fas fa-user-plus"></i> ส่งคำขอลงทะเบียน</button>
+    </div>
+
+    <!-- FORGOT TAB -->
+    <div id="tab-forgot" class="tab-content">
+      <p class="info-note"><i class="fas fa-info-circle"></i> ระบุชื่อผู้ใช้งานและรหัสผ่านใหม่ที่ต้องการ (ผู้ดูแลระบบจะอนุมัติ)</p>
+      <div class="form-group">
+        <label><i class="fas fa-user"></i> ชื่อผู้ใช้งาน</label>
+        <input type="text" id="forgotUser" placeholder="ชื่อผู้ใช้งานของคุณ">
+      </div>
+      <div class="form-group">
+        <label><i class="fas fa-lock"></i> รหัสผ่านใหม่</label>
+        <div class="pw-wrap">
+          <input type="password" id="forgotPass" placeholder="รหัสผ่านใหม่">
+          <button class="pw-toggle" onclick="togglePw('forgotPass',this)"><i class="fas fa-eye"></i></button>
+        </div>
+      </div>
+      <div id="forgotError" class="alert alert-error" style="display:none"></div>
+      <div id="forgotSuccess" class="alert alert-success" style="display:none"></div>
+      <button class="btn-primary full" onclick="doForgot()"><i class="fas fa-key"></i> ขอรีเซ็ตรหัสผ่าน</button>
+    </div>
+
+    <div class="login-footer">
+      <small>© 2567 ระบบจัดการเอกสารฝ่ายกฎหมาย | พัฒนาโดยฝ่ายไอที</small>
+    </div>
+  </div>
+</div>
+
+<script src="js/auth.js"></script>
+<script>
+function showTab(tab) {
+  document.querySelectorAll('.tab-btn').forEach((b,i)=>{
+    b.classList.toggle('active', ['login','register','forgot'][i]===tab);
+  });
+  document.querySelectorAll('.tab-content').forEach(c=>c.classList.remove('active'));
+  document.getElementById('tab-'+tab).classList.add('active');
+}
+function togglePw(id, btn) {
+  const inp = document.getElementById(id);
+  inp.type = inp.type==='password' ? 'text' : 'password';
+  btn.innerHTML = inp.type==='password' ? '<i class="fas fa-eye"></i>' : '<i class="fas fa-eye-slash"></i>';
+}
+function doLogin() {
+  const u = document.getElementById('loginUser').value.trim();
+  const p = document.getElementById('loginPass').value;
+  const err = document.getElementById('loginError');
+  if (!u || !p) { err.style.display='block'; err.textContent='กรุณากรอกข้อมูลให้ครบ'; return; }
+  const result = AuthSystem.login(u, p);
+  if (result.success) {
+    window.location.href = 'app.html';
+  } else {
+    err.style.display='block';
+    err.textContent = result.message;
+  }
+}
+function doRegister() {
+  const name=document.getElementById('regName').value.trim();
+  const user=document.getElementById('regUser').value.trim();
+  const pass=document.getElementById('regPass').value;
+  const pass2=document.getElementById('regPass2').value;
+  const dept=document.getElementById('regDept').value.trim();
+  const err=document.getElementById('regError');
+  const suc=document.getElementById('regSuccess');
+  err.style.display='none'; suc.style.display='none';
+  if (!name||!user||!pass||!dept) { err.style.display='block'; err.textContent='กรุณากรอกข้อมูลให้ครบ'; return; }
+  if (pass!==pass2) { err.style.display='block'; err.textContent='รหัสผ่านไม่ตรงกัน'; return; }
+  if (pass.length<6) { err.style.display='block'; err.textContent='รหัสผ่านต้องมีอย่างน้อย 6 ตัวอักษร'; return; }
+  const result = AuthSystem.registerRequest(name, user, pass, dept);
+  if (result.success) { suc.style.display='block'; suc.textContent=result.message; }
+  else { err.style.display='block'; err.textContent=result.message; }
+}
+function doForgot() {
+  const user=document.getElementById('forgotUser').value.trim();
+  const pass=document.getElementById('forgotPass').value;
+  const err=document.getElementById('forgotError');
+  const suc=document.getElementById('forgotSuccess');
+  err.style.display='none'; suc.style.display='none';
+  if (!user||!pass) { err.style.display='block'; err.textContent='กรุณากรอกข้อมูลให้ครบ'; return; }
+  const result = AuthSystem.forgotPassword(user, pass);
+  if (result.success) { suc.style.display='block'; suc.textContent=result.message; }
+  else { err.style.display='block'; err.textContent=result.message; }
+}
+// Enter key support
+document.addEventListener('keydown', e => {
+  if (e.key==='Enter') {
+    const active = document.querySelector('.tab-content.active');
+    if (active.id==='tab-login') doLogin();
+    else if (active.id==='tab-register') doRegister();
+    else doForgot();
+  }
+});
+</script>
+</body>
+</html>
